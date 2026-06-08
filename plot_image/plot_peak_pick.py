@@ -7,8 +7,6 @@ import numpy as np
 import matplotlib.ticker as ticker
 from tests.pipeline_outcome import TIME_DATA, MEMORY_DATA
 
-OUTPUT_DIR = './images/peak_picking'
-
 CARDINAL_COLOR = "#F7BDBC"
 MASSFLOW_COLOR = "#B6E3F8"
 
@@ -35,7 +33,7 @@ def format_ratio_label(h):
         return f'{h:.1f}x'
 
 
-def plot_peak_picking(data, data_label, save_name, output_dir=OUTPUT_DIR, use_log_scale=False):
+def plot_peak_picking(data, data_label, save_name, output_dir, use_log_scale=False):
     """Plot grouped bar chart for Peak Picking stage (4 methods, 2×2 layout)."""
     scales = ['min', 'mid', 'max', 'ultra']
     scale_display = ['Min', 'Mid', 'Max', 'Ultra']
@@ -122,10 +120,10 @@ def plot_peak_picking(data, data_label, save_name, output_dir=OUTPUT_DIR, use_lo
     plt.close(fig)
 
 
-def plot_all_peak_picking(output_dir=OUTPUT_DIR):
+def plot_all_peak_picking(output_dir):
     plot_peak_picking(TIME_DATA['Peak Picking'], 'Time', 'peak_picking_time', output_dir, use_log_scale=False)
     plot_peak_picking(MEMORY_DATA['Peak Picking'], 'Memory', 'peak_picking_memory', output_dir, use_log_scale=False)
 
 
 if __name__ == '__main__':
-    plot_all_peak_picking()
+    plot_all_peak_picking('./images/peak_picking')
